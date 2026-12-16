@@ -1,0 +1,24 @@
+﻿python.exe : C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:68: FutureW
+arning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, 
+please report this to the maintainers of the package that installed pynvml for you.
+所在位置 行:15 字符: 953
++ ... cts\tk-sci; & "C:\Users\B525\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\B525\A...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+D:\trae-workspace\projects\tk-sci\src\train\train_prior.py:107: UserWarning: Converting a tensor with requires_grad=Tru
+e to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autog
+rad\generated\python_variable_methods.cpp:821.)
+  history.append((ep, float(loss), nll, mse))
+[train] ep   1 loss=4.1075 nll=3.3706 mse=0.7369
+[train] ep 100 loss=3.4881 nll=2.8562 mse=0.6319
+[train] ep 200 loss=3.2521 nll=2.7919 mse=0.4602
+[train] ep 300 loss=3.0912 nll=2.7184 mse=0.3728
+[train] ep 400 loss=2.9955 nll=2.6639 mse=0.3316
+[long] c1: s=[2.81 2.84] rho=0.141±0.640 rmse_win=2.0520
+[long] c2: s=[4.39 4.58] rho=0.245±0.666 rmse_win=3.2179
+[long] c3: s=[2.95 3.38] rho=-0.182±0.652 rmse_win=1.9865
+{"train_sec": 430.04316878318787, "final_loss": 2.995471080549047, "c1": {"s_mean": [2.813, 2.843], "rho_mean": 0.14094803051835883, "rho_std": 0.6402034915016288, "rmse_win": 2.0520102415806454}, "c2": {"s_mean": [4.389, 4.584], "rho_mean": 0.24510112386453642, "rho_std": 0.6655199492020607, "rmse_win": 3.2178779516697693}, "c3": {"s_mean": [2.955, 3.384], "rho_mean": -0.18161421529161653, "rho_std": 0.6519162542864292, "rmse_win": 1.9865136049802277}}

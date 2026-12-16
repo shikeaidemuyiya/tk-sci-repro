@@ -1,0 +1,171 @@
+﻿python.exe : C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:68: FutureW
+arning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, 
+please report this to the maintainers of the package that installed pynvml for you.
+所在位置 行:15 字符: 953
++ ... cts\tk-sci; & "C:\Users\B525\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\B525\A...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+D:\trae-workspace\projects\tk-sci\src\train\train_prior.py:93: UserWarning: Converting a tensor with requires_grad=True
+ to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autog
+rad\generated\python_variable_methods.cpp:821.)
+  history.append((ep, float(loss), nll, mse))
+C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeW
+arning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+=== data ===
+data ok (48, 200, 2) (20, 1000, 2) (20, 1000, 2)
+=== train ===
+[train] ep   1 loss=4.0343 nll=3.3102 mse=0.7241
+[train] ep  20 loss=3.7232 nll=3.0318 mse=0.6913
+[train] ep  40 loss=3.5295 nll=2.8426 mse=0.6869
+[train] ep  60 loss=3.5016 nll=2.8322 mse=0.6694
+[train] ep  80 loss=3.4799 nll=2.8250 mse=0.6548
+[train] ep 100 loss=3.4626 nll=2.8199 mse=0.6428
+[train] ep 120 loss=3.4487 nll=2.8162 mse=0.6325
+train time 144.4s  final loss 3.4487
+=== calibrate ===
+net_gate q hist: [{"pass": 1, "q": [0.6005262023295983, 0.7634268735250829, 0.5246545541367007, 0.6959727392800952], "c0": 1.80280355622858}, {"pass": 2, "q": [0.6434294101782627, 0.9286042734528879, 0.5481311581812935, 0.7453832229661965], "c0": 1.8059339619314878}, {"pass": 3, "q": [0.6000006752986642, 0.851266500476878, 0.5406644925091537, 0.7285971511109148], "c0": 1.809038793808205}]
+gate_only q hist: [{"pass": 0, "q": [1.0356091366485005, 1.355089579259956, 0.7188015800414103, 1.0401451600180833], "c0": 2.0, "s_init": 1.7470151731470187}, {"pass": 1, "q": [0.9734252111142694, 1.5395401613820257, 0.8507383765440504, 1.1955273624814056], "c0": 2.0}, {"pass": 2, "q": [0.8466282181340627, 1.512520424432208, 0.8726577799149804, 1.16138134485232], "c0": 2.0}, {"pass": 3, "q": [0.7555844106130114, 1.3468325614498355, 0.8817441323543656, 1.1924711257972254], "c0": 2.0}]
+=== eval ===
+
+=== key numbers ===
+
+-- nom200 --
+  kf_bias     rmse_nom=1.5280  anees_nom=1.5066
+  oracle      rmse_nom=1.5280  anees_nom=0.7533
+  net_nogate  rmse_nom=1.5139  anees_nom=0.9261
+  net_gate    rmse_nom=1.5171  anees_nom=0.9047 | mild=0.155 sev=0.070 fb=0.140
+  gate_only   rmse_nom=1.5290  anees_nom=0.6617 | mild=0.200 sev=0.085 fb=0.205
+
+-- s1 --
+  kf_bias     rmse_nom=1.5702  rmse_drift=2.5394  rmse_win=2.5007  anees_nom=1.6047  anees_drift=3.6826 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.5701  rmse_drift=2.5394  rmse_win=2.5007  anees_nom=0.8023  anees_drift=1.8413 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5341  rmse_drift=2.3239  rmse_win=2.2466  anees_nom=0.9866  anees_drift=1.4001 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5536  rmse_drift=2.5092  rmse_win=2.5017  anees_nom=0.9595  anees_drift=1.1188 | mild=0.550 sev=0.420 fb=0.675 | delay_med=40 inf=0.00
+  gate_only   rmse_nom=1.5907  rmse_drift=2.5326  rmse_win=2.5047  anees_nom=0.7073  anees_drift=0.9032 | mild=0.360 sev=0.200 fb=0.490 | delay_med=20 inf=0.00
+
+-- s9 --
+  kf_bias     rmse_nom=1.4384  rmse_drift=3.2737  rmse_win=3.4037  anees_nom=1.3759  anees_drift=5.8267 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.4385  rmse_drift=3.2737  rmse_win=3.4037  anees_nom=0.6880  anees_drift=2.9134 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.4187  rmse_drift=2.9521  rmse_win=3.0884  anees_nom=0.8454  anees_drift=1.7001 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.4236  rmse_drift=3.2186  rmse_win=3.4011  anees_nom=0.8005  anees_drift=1.1160 | mild=0.525 sev=0.415 fb=0.680 | delay_med=40 inf=0.00
+  gate_only   rmse_nom=1.4546  rmse_drift=3.2695  rmse_win=3.3958  anees_nom=0.5950  anees_drift=1.0488 | mild=0.425 sev=0.275 fb=0.510 | delay_med=40 inf=0.00
+
+-- s4 --
+  kf_bias     rmse_nom=1.5368  rmse_drift=1.6742  rmse_win=1.4027  anees_nom=1.5665  anees_drift=1.8530 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.5368  rmse_drift=1.6742  rmse_win=1.4027  anees_nom=0.7832  anees_drift=0.9265 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5509  rmse_drift=1.9747  rmse_win=1.4803  anees_nom=1.0080  anees_drift=1.3112 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5525  rmse_drift=1.6977  rmse_win=1.4397  anees_nom=1.0040  anees_drift=1.4356 | mild=0.430 sev=0.265 fb=0.445 | delay_med=60 inf=0.10
+  gate_only   rmse_nom=1.5279  rmse_drift=1.6793  rmse_win=1.4087  anees_nom=0.6822  anees_drift=1.1158 | mild=0.415 sev=0.205 fb=0.485 | delay_med=20 inf=0.05
+
+-- heldout --
+  kf_bias     rmse_nom=1.5369  anees_nom=1.5299
+  oracle      rmse_nom=1.5369  anees_nom=0.7649
+  net_nogate  rmse_nom=1.5215  anees_nom=0.9498
+  net_gate    rmse_nom=1.5250  anees_nom=0.9380 | mild=0.150 sev=0.049 fb=0.132
+  gate_only   rmse_nom=1.5379  anees_nom=0.7259 | mild=0.138 sev=0.028 fb=0.079
+
+=== Go/No-Go ===
+{
+  "anees_in_band_ratio_heldout_kf_bias": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_kf_bias": {
+    "ratio": 0.2,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_heldout_oracle": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_oracle": {
+    "ratio": 0.4,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_heldout_net_nogate": {
+    "ratio": 0.45,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_net_nogate": {
+    "ratio": 0.55,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_heldout_net_gate": {
+    "ratio": 0.4,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_net_gate": {
+    "ratio": 0.5,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_heldout_gate_only": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_gate_only": {
+    "ratio": 0.15,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "s9_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.12546072254462964,
+    "p_wilcoxon": 0.01068878173828125,
+    "rb_effect": -0.638095238095238
+  },
+  "s1_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.13355880161084105,
+    "p_wilcoxon": 0.001209259033203125,
+    "rb_effect": -0.780952380952381
+  },
+  "s4_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": 0.013176539263557501,
+    "p_wilcoxon": 0.9587607499379828,
+    "rb_effect": -0.014705882352941176
+  },
+  "s9_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": 0.0009701994911082747,
+    "p_wilcoxon": 0.9272785186767578,
+    "rb_effect": 0.02857142857142857
+  },
+  "nom200_nom_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.0021507837321753944,
+    "p_wilcoxon": 0.4955208830566151,
+    "rb_effect": -0.2
+  }
+}
+
+saved -> D:\trae-workspace\projects\tk-sci\results\pilot\pilot_results.json

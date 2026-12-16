@@ -1,0 +1,274 @@
+﻿python.exe : C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:68: FutureW
+arning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, 
+please report this to the maintainers of the package that installed pynvml for you.
+所在位置 行:15 字符: 1126
++ ... txt -Force; & "C:\Users\B525\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\B525\A...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+D:\trae-workspace\projects\tk-sci\src\models\transformer_prior.py:13: UserWarning: enable_nested_tensor is True, but se
+lf.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(enc, num_layers=layers)
+D:\trae-workspace\projects\tk-sci\src\train\train_prior.py:90: UserWarning: Converting a tensor with requires_grad=True
+ to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autog
+rad\generated\python_variable_methods.cpp:821.)
+  history.append((ep, float(loss), nll, mse))
+C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\lib\_function_base_impl.py:4609: RuntimeW
+arning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+=== data ===
+data ok (48, 200, 2) (20, 1000, 2) (20, 1000, 2)
+=== train ===
+[train] ep   1 loss=4.2281 nll=3.4433 mse=0.7849
+model=transformer train time 5.7s  final loss 4.2281
+=== calibrate ===
+net_gate q hist: [{"pass": 1, "q": [1.445800983376758, 1.9086966319568646, 1.2919367702841038, 1.6490314949999978], "c0": 3.748273481666345}, {"pass": 2, "q": [1.321281335553893, 1.8027636412071226, 2.359396287696886, 2.6951202433234807], "c0": 3.748273481666345}, {"pass": 3, "q": [1.438808052994097, 1.9086963642106776, 1.5632084711975907, 2.726016547615286], "c0": 3.748273481666345}, {"pass": 4, "q": [1.3751069970211196, 1.9086963641328225, 2.050890719014737, 2.604307124799954], "c0": 3.748273481666345}, {"pass": 5, "q": [1.438808052994097, 1.9086963641328314, 1.5704807864413128, 2.5855240377302233], "c0": 3.748273481666345}, {"pass": 6, "q": [1.3751069970211196, 1.9086963641328225, 2.050890719014737, 2.604307124799954], "c0": 3.748273481666345}]
+gate_only q hist: [{"pass": 0, "q": [1.0600935479999931, 1.51496586778784, 0.7065016441851786, 1.0166092078000155], "c0": 2.0, "s_init": 1.8390631348252755}, {"pass": 1, "q": [0.9479169249401123, 1.6146697661906444, 0.8319917562762895, 1.1220541652469935], "c0": 2.0}, {"pass": 2, "q": [0.8087889376100148, 1.5374900544203967, 0.8768490035788399, 1.075483543250585], "c0": 2.0}, {"pass": 3, "q": [0.6969780313832405, 1.3467215615690291, 0.8999831612553215, 1.1135885512599182], "c0": 2.0}]
+=== eval ===
+
+=== key numbers ===
+
+-- nom200 --
+  kf_bias     rmse_nom=1.5280  anees_nom=1.5066
+  oracle      rmse_nom=1.4966  anees_nom=0.9859
+  net_nogate  rmse_nom=1.5257  anees_nom=1.4983
+  net_gate    rmse_nom=1.5257  anees_nom=1.4704 | mild=0.067 sev=0.011 fb=0.039
+  gate_only   rmse_nom=1.5103  anees_nom=0.8957 | mild=0.094 sev=0.022 fb=0.156
+
+-- s1 --
+  kf_bias     rmse_nom=1.5702  rmse_drift=2.5394  rmse_win=2.5007  anees_nom=1.6047  anees_drift=3.6826 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.5362  rmse_drift=2.3809  rmse_win=2.3451  anees_nom=1.0477  anees_drift=2.0515 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5681  rmse_drift=2.5322  rmse_win=2.4940  anees_nom=1.5961  anees_drift=3.6430 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5672  rmse_drift=2.4248  rmse_win=2.2065  anees_nom=1.5917  anees_drift=2.1211 | mild=0.389 sev=0.283 fb=0.556 | delay_med=40 inf=0.00
+  gate_only   rmse_nom=1.5586  rmse_drift=2.2569  rmse_win=2.2178  anees_nom=0.9759  anees_drift=1.1886 | mild=0.311 sev=0.172 fb=0.467 | delay_med=30 inf=0.00
+
+-- s9 --
+  kf_bias     rmse_nom=1.4384  rmse_drift=3.2737  rmse_win=3.4037  anees_nom=1.3759  anees_drift=5.8267 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.3947  rmse_drift=3.0474  rmse_win=3.1877  anees_nom=0.9025  anees_drift=3.0980 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.4355  rmse_drift=3.2641  rmse_win=3.3950  anees_nom=1.3681  anees_drift=5.7583 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.4351  rmse_drift=3.1677  rmse_win=2.8443  anees_nom=1.3605  anees_drift=3.3596 | mild=0.344 sev=0.333 fb=0.456 | delay_med=40 inf=0.00
+  gate_only   rmse_nom=1.4352  rmse_drift=2.7985  rmse_win=2.8717  anees_nom=0.8356  anees_drift=1.3536 | mild=0.456 sev=0.211 fb=0.606 | delay_med=40 inf=0.00
+
+-- s4 --
+  kf_bias     rmse_nom=1.5368  rmse_drift=1.6742  rmse_win=1.4027  anees_nom=1.5665  anees_drift=1.8530 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.5355  rmse_drift=1.6404  rmse_win=1.3927  anees_nom=1.0643  anees_drift=1.1714 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5356  rmse_drift=1.6716  rmse_win=1.4012  anees_nom=1.5602  anees_drift=1.8404 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5357  rmse_drift=1.6784  rmse_win=1.4031  anees_nom=1.5584  anees_drift=1.7640 | mild=0.222 sev=0.133 fb=0.256 | delay_med=100 inf=0.20
+  gate_only   rmse_nom=1.5552  rmse_drift=1.6516  rmse_win=1.3990  anees_nom=0.9925  anees_drift=1.2800 | mild=0.350 sev=0.178 fb=0.456 | delay_med=30 inf=0.00
+
+-- s7 --
+  kf_bias     rmse_nom=1.4353  rmse_drift=1.7577  rmse_win=1.6525  anees_nom=1.4054  anees_drift=1.9944 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.3919  rmse_drift=1.7249  rmse_win=1.6056  anees_nom=0.9239  anees_drift=1.2459 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.4326  rmse_drift=1.7557  rmse_win=1.6499  anees_nom=1.3977  anees_drift=1.9810 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.4326  rmse_drift=1.7566  rmse_win=1.6719  anees_nom=1.3977  anees_drift=1.9143 | mild=0.067 sev=0.028 fb=0.050 | delay_med=inf inf=0.85
+  gate_only   rmse_nom=1.4187  rmse_drift=1.7254  rmse_win=1.6002  anees_nom=0.8969  anees_drift=1.1906 | mild=0.133 sev=0.022 fb=0.156 | delay_med=inf inf=0.60
+
+-- s10 --
+  kf_bias     rmse_nom=1.5751  rmse_drift=2.6105  rmse_win=2.5808  anees_nom=1.6238  anees_drift=4.4568 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.5148  rmse_drift=2.5596  rmse_win=2.5105  anees_nom=1.0332  anees_drift=2.9543 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5719  rmse_drift=2.6068  rmse_win=2.5762  anees_nom=1.6134  anees_drift=4.4359 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5692  rmse_drift=2.7810  rmse_win=2.6459  anees_nom=1.5956  anees_drift=3.1232 | mild=0.356 sev=0.306 fb=0.489 | delay_med=40 inf=0.00
+  gate_only   rmse_nom=1.5137  rmse_drift=2.7581  rmse_win=2.6265  anees_nom=0.9283  anees_drift=2.1529 | mild=0.378 sev=0.239 fb=0.489 | delay_med=40 inf=0.00
+
+-- s11 --
+  kf_bias     rmse_nom=1.5161  rmse_drift=1.7655  rmse_win=1.6940  anees_nom=1.4334  anees_drift=2.5620 | delay_med=inf inf=1.00
+  oracle      rmse_nom=1.4932  rmse_drift=1.8937  rmse_win=1.7922  anees_nom=0.9289  anees_drift=2.0780 | delay_med=inf inf=1.00
+  net_nogate  rmse_nom=1.5144  rmse_drift=1.7684  rmse_win=1.6960  anees_nom=1.4253  anees_drift=2.5700 | delay_med=inf inf=1.00
+  net_gate    rmse_nom=1.5152  rmse_drift=1.8122  rmse_win=1.7516  anees_nom=1.4183  anees_drift=2.4424 | mild=0.189 sev=0.056 fb=0.194 | delay_med=inf inf=0.50
+  gate_only   rmse_nom=1.5490  rmse_drift=1.9964  rmse_win=1.8633  anees_nom=0.8603  anees_drift=1.9710 | mild=0.222 sev=0.061 fb=0.272 | delay_med=50 inf=0.35
+
+-- heldout --
+  kf_bias     rmse_nom=1.5369  anees_nom=1.5299
+  oracle      rmse_nom=1.5046  anees_nom=1.0038
+  net_nogate  rmse_nom=1.5347  anees_nom=1.5216
+  net_gate    rmse_nom=1.5323  anees_nom=1.4555 | mild=0.115 sev=0.036 fb=0.117
+  gate_only   rmse_nom=1.5073  anees_nom=0.9507 | mild=0.108 sev=0.024 fb=0.063
+
+=== Go/No-Go ===
+{
+  "anees_in_band_ratio_heldout_kf_bias": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_kf_bias": {
+    "ratio": 0.2,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_nom200_kf_bias": {
+    "ratio": 0.0,
+    "band": [
+      0.899356443848963,
+      1.1059044649651328
+    ]
+  },
+  "anees_in_band_ratio_heldout_oracle": {
+    "ratio": 0.45,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_oracle": {
+    "ratio": 0.55,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_nom200_oracle": {
+    "ratio": 0.6,
+    "band": [
+      0.899356443848963,
+      1.1059044649651328
+    ]
+  },
+  "anees_in_band_ratio_heldout_net_nogate": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_net_nogate": {
+    "ratio": 0.2,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_nom200_net_nogate": {
+    "ratio": 0.0,
+    "band": [
+      0.899356443848963,
+      1.1059044649651328
+    ]
+  },
+  "anees_in_band_ratio_heldout_net_gate": {
+    "ratio": 0.0,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_net_gate": {
+    "ratio": 0.2,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_nom200_net_gate": {
+    "ratio": 0.0,
+    "band": [
+      0.899356443848963,
+      1.1059044649651328
+    ]
+  },
+  "anees_in_band_ratio_heldout_gate_only": {
+    "ratio": 0.4,
+    "band": [
+      0.9562141313734979,
+      1.0447523157583556
+    ]
+  },
+  "anees_in_band_ratio_s1_nom_gate_only": {
+    "ratio": 0.45,
+    "band": [
+      0.7929378073873794,
+      1.2307196395584465
+    ]
+  },
+  "anees_in_band_ratio_nom200_gate_only": {
+    "ratio": 0.4,
+    "band": [
+      0.899356443848963,
+      1.1059044649651328
+    ]
+  },
+  "s1_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": 0.11557877411245816,
+    "p_wilcoxon": 6.29425048828125e-05,
+    "rb_effect": 0.9142857142857143
+  },
+  "s1_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": -0.0035585467566522423,
+    "p_wilcoxon": 0.2773551940917969,
+    "rb_effect": -0.2857142857142857
+  },
+  "s9_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": 0.1581886370122493,
+    "p_wilcoxon": 0.0007076263427734375,
+    "rb_effect": 0.8095238095238095
+  },
+  "s9_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": -0.00836076736124947,
+    "p_wilcoxon": 0.16495704650878906,
+    "rb_effect": -0.3619047619047619
+  },
+  "s4_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.0014809240730096998,
+    "p_wilcoxon": 0.7353166906373405,
+    "rb_effect": -0.14285714285714285
+  },
+  "s4_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": 0.0025477571102597144,
+    "p_wilcoxon": 0.40909767150878906,
+    "rb_effect": 0.21904761904761905
+  },
+  "s7_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.0099589259213794,
+    "p_wilcoxon": 1.0,
+    "rb_effect": 0.0
+  },
+  "s7_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": 0.0416154347855013,
+    "p_wilcoxon": 0.029575347900390625,
+    "rb_effect": 0.5523809523809524
+  },
+  "s10_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.0280958240410983,
+    "p_wilcoxon": 0.6742229461669922,
+    "rb_effect": -0.11428571428571428
+  },
+  "s10_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": 0.005092677797915236,
+    "p_wilcoxon": 0.49800872802734375,
+    "rb_effect": 0.18095238095238095
+  },
+  "s11_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": -0.030691703865512437,
+    "p_wilcoxon": 0.05933611988090862,
+    "rb_effect": -0.6727272727272727
+  },
+  "s11_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": -0.06453989875948833,
+    "p_wilcoxon": 0.021484375,
+    "rb_effect": -0.580952380952381
+  },
+  "nom200_nom_net_gate_vs_nogate": {
+    "rel_reduction_mean": -2.0268885117480655e-05,
+    "p_wilcoxon": 0.5754030229127536,
+    "rb_effect": 0.2222222222222222
+  },
+  "ood_mean_win_net_gate_vs_nogate": {
+    "rel_reduction_mean": 0.07838766030118731,
+    "p_wilcoxon": 0.0007076263427734375,
+    "rb_effect": 0.8095238095238095
+  },
+  "ood_mean_win_gateonly_vs_netgate": {
+    "rel_reduction_mean": 0.00760682657959084,
+    "p_wilcoxon": 0.26109886169433594,
+    "rb_effect": 0.29523809523809524
+  }
+}
+
+saved -> D:\trae-workspace\projects\tk-sci\results\pilot\pilot_results.json

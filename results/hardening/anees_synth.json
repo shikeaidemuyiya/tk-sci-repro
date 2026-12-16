@@ -1,0 +1,74 @@
+{
+  "kf_bias": {
+    "anees_traj_mean": 1.5112335448378438,
+    "anees_sample_mean": 1.5112335448378438,
+    "anees_sample_median": 1.385464810228818,
+    "sample_band_rate": 0.21749999999999997,
+    "anees_full_mean": 1.5127816613252891,
+    "traj_median": 1.3546203643346022,
+    "traj_band_rate": 0.3
+  },
+  "t0_gateonly": {
+    "anees_traj_mean": 1.0233021929440658,
+    "anees_sample_mean": 1.0233021929440658,
+    "anees_sample_median": 0.9488907586233154,
+    "sample_band_rate": 0.23750000000000004,
+    "anees_full_mean": 0.9744743909702762,
+    "traj_median": 0.9638100654584245,
+    "traj_band_rate": 0.4
+  },
+  "T1_gate": {
+    "anees_traj_mean": 1.0362685017950126,
+    "anees_sample_mean": 1.0362685017950126,
+    "anees_sample_median": 0.9477348320581314,
+    "sample_band_rate": 0.27499999999999997,
+    "anees_full_mean": 1.0077677775546154,
+    "traj_median": 0.933762027989238,
+    "traj_band_rate": 0.25
+  },
+  "T2_gate": {
+    "anees_traj_mean": 0.9761647824173348,
+    "anees_sample_mean": 0.9761647824173348,
+    "anees_sample_median": 0.877835547394219,
+    "sample_band_rate": 0.27749999999999997,
+    "anees_full_mean": 0.9491217024746371,
+    "traj_median": 0.9276482288218225,
+    "traj_band_rate": 0.3
+  },
+  "T3_gate": {
+    "anees_traj_mean": 0.95555553002232,
+    "anees_sample_mean": 0.95555553002232,
+    "anees_sample_median": 0.8696832197858205,
+    "sample_band_rate": 0.265,
+    "anees_full_mean": 0.9351484908953733,
+    "traj_median": 0.9156190817527906,
+    "traj_band_rate": 0.35
+  },
+  "T4_gate": {
+    "anees_traj_mean": 0.9806300938126506,
+    "anees_sample_mean": 0.9806300938126506,
+    "anees_sample_median": 0.907680811260531,
+    "sample_band_rate": 0.2725000000000001,
+    "anees_full_mean": 0.9547079300189362,
+    "traj_median": 0.9234999653964415,
+    "traj_band_rate": 0.3
+  },
+  "T8_gate": {
+    "anees_traj_mean": 0.927819365660602,
+    "anees_sample_mean": 0.927819365660602,
+    "anees_sample_median": 0.8565897871173769,
+    "sample_band_rate": 0.2525,
+    "anees_full_mean": 0.9098975854789717,
+    "traj_median": 0.9073839189589794,
+    "traj_band_rate": 0.35
+  },
+  "T5_gate": {
+    "anees_traj_mean": 0.9344943294546892,
+    "anees_sample_mean": 0.9344943294546892,
+    "anees_sample_median": 0.8674074087082273,
+    "sample_band_rate": 0.255,
+    "anees_full_mean": 0.9009911893201318,
+    "traj_median": 0.8936961689865615,
+    "traj_band_rate": 0.3
+  }
+}

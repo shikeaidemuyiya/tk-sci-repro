@@ -1,0 +1,92 @@
+﻿python.exe : C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:68: FutureW
+arning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, 
+please report this to the maintainers of the package that installed pynvml for you.
+所在位置 行:15 字符: 1518
++ ... cts\tk-sci; & "C:\Users\B525\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\B525\A...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+[hard] loaded T1-T5
+[train] ep   1 loss=3.9616 nll=3.2553 mse=0.7063
+[train] ep  20 loss=3.5109 nll=2.8388 mse=0.6721 val=3.6904
+[train] ep  40 loss=3.4604 nll=2.8176 mse=0.6428 val=3.6481
+[train] ep  60 loss=3.4123 nll=2.8036 mse=0.6086 val=3.6939
+[train] ep  80 loss=3.3260 nll=2.7797 mse=0.5462 val=3.8114
+[train] ep 100 loss=3.2026 nll=2.7373 mse=0.4652 val=4.0374
+[train] ep 120 loss=3.0528 nll=2.6701 mse=0.3827 val=4.3756
+[train] restored best checkpoint ep=30 val=3.6472
+[hard] T8 reg trained sec=88.0 loss=3.0528
+[hard] gate_only fair calib: {"pass": 3, "q": [0.7413715207633267, 1.1123539208483342, 0.8305196086559234, 1.1492569956839875], "c0": 1.9817338648383815}
+[hard] T1 calib q=[0.738, 1.01, 0.698, 1.025] c0=1.985
+[hard] T2 calib q=[0.69, 0.924, 0.607, 0.91] c0=1.858
+[hard] T3 calib q=[0.671, 0.929, 0.594, 0.791] c0=1.838
+[hard] T4 calib q=[0.642, 0.929, 0.597, 0.781] c0=1.873
+[hard] T5 calib q=[0.651, 0.839, 0.594, 0.856] c0=1.801
+[hard] T8 calib q=[0.641, 1.121, 0.579, 0.746] c0=1.810
+[hard] eval nom200 done
+[hard] eval s1 done
+[hard] eval s9 done
+[hard] eval s4 done
+[hard] eval s10 done
+[hard] eval s11 done
+[hard] eval h1 done
+[hard] eval h2 done
+
+=== 窗口敏感度：kf_bias → drift-aware oracle 的 RMSE 降幅 ===
+场景      trans[60,100)  drift[60,200)   win[100,120)
+s1              10.2%          11.9%          12.0%
+s9              18.9%          17.1%          17.1%
+s4               2.7%           2.0%           0.7%
+s10              2.7%           1.9%           2.7%
+s11              1.4%           1.4%           0.9%
+h1              11.0%          12.0%          13.4%
+h2              13.1%          10.6%           9.6%
+
+=== T0 vs tiers：各窗口 mean_rel（负=tier 更好）与 TOST±5% 等效率 ===
+  T1 trans  mean_rel= +1.73% max|rel|= 3.37% eq@5%=0.71 eq@3%=0.14
+  T1 drift  mean_rel= +2.31% max|rel|= 8.21% eq@5%=0.71 eq@3%=0.57
+  T1 win    mean_rel= +0.39% max|rel|= 2.70% eq@5%=0.71 eq@3%=0.43
+  T2 trans  mean_rel= +0.89% max|rel|= 4.09% eq@5%=0.86 eq@3%=0.71
+  T2 drift  mean_rel= +1.55% max|rel|= 8.19% eq@5%=0.86 eq@3%=0.57
+  T2 win    mean_rel= +0.26% max|rel|= 2.42% eq@5%=1.00 eq@3%=0.43
+  T3 trans  mean_rel= +0.48% max|rel|= 4.50% eq@5%=0.86 eq@3%=0.57
+  T3 drift  mean_rel= +0.68% max|rel|= 2.98% eq@5%=1.00 eq@3%=0.57
+  T3 win    mean_rel= +0.39% max|rel|= 2.28% eq@5%=1.00 eq@3%=0.71
+  T4 trans  mean_rel= +1.12% max|rel|= 5.72% eq@5%=0.86 eq@3%=0.43
+  T4 drift  mean_rel= +0.98% max|rel|= 4.20% eq@5%=0.71 eq@3%=0.57
+  T4 win    mean_rel= +0.03% max|rel|= 2.48% eq@5%=0.86 eq@3%=0.57
+  T5 trans  mean_rel= -0.51% max|rel|= 1.92% eq@5%=1.00 eq@3%=0.86
+  T5 drift  mean_rel= -0.10% max|rel|= 1.92% eq@5%=1.00 eq@3%=1.00
+  T5 win    mean_rel= +0.21% max|rel|= 2.35% eq@5%=1.00 eq@3%=0.57
+  T8 trans  mean_rel= +0.42% max|rel|= 5.87% eq@5%=0.86 eq@3%=0.71
+  T8 drift  mean_rel= +0.70% max|rel|= 3.78% eq@5%=0.86 eq@3%=0.71
+  T8 win    mean_rel= +0.75% max|rel|= 2.21% eq@5%=1.00 eq@3%=0.57
+
+=== gate vs nogate：mean_rel（正=门控更差） ===
+  T1 trans  mean_rel=  -0.54%
+  T1 drift  mean_rel=  -1.73%
+  T1 win    mean_rel=  -3.73%
+  T2 trans  mean_rel=  +0.22%
+  T2 drift  mean_rel=  -0.91%
+  T2 win    mean_rel=  -1.49%
+  T3 trans  mean_rel=  -0.15%
+  T3 drift  mean_rel=  -1.41%
+  T3 win    mean_rel=  -1.39%
+  T4 trans  mean_rel=  -0.03%
+  T4 drift  mean_rel=  -1.89%
+  T4 win    mean_rel=  -1.95%
+  T5 trans  mean_rel=  +0.37%
+  T5 drift  mean_rel=  -0.03%
+  T5 win    mean_rel=  -0.32%
+  T8 trans  mean_rel=  -0.04%
+  T8 drift  mean_rel=  -0.99%
+  T8 win    mean_rel=  -1.47%
+
+=== 名义门控统计（nom200） ===
+  t0_gateonly  mild=0.133 sev=0.011 fb=0.211 rmse_full=1.5095
+  T4_gate      mild=0.117 sev=0.039 fb=0.144 rmse_full=1.5134
+  T5_gate      mild=0.100 sev=0.033 fb=0.106 rmse_full=1.4981
+  T8_gate      mild=0.078 sev=0.006 fb=0.067 rmse_full=1.4999
+saved -> D:\trae-workspace\projects\tk-sci\results\hardening\hardening_results.json

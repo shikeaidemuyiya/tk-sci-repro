@@ -1,0 +1,84 @@
+﻿python.exe : C:\Users\B525\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py:68: FutureW
+arning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, 
+please report this to the maintainers of the package that installed pynvml for you.
+所在位置 行:15 字符: 1410
++ ... cts\tk-sci; & "C:\Users\B525\AppData\Local\Programs\Python\Python312\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\B525\A...pynvml for you.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  import pynvml  # type: ignore[import]
+[hard] loaded T1-T5
+[hard] reused T8 reg checkpoint
+[hard] gate_only fair calib: {"pass": 3, "q": [0.78112198555226, 1.1313140551502818, 0.7034412577008053, 0.9996775257157309], "c0": 1.9762137068676369}
+[hard] T1 calib q=[0.741, 1.01, 0.696, 0.913] c0=1.985
+[hard] T2 calib q=[0.69, 1.038, 0.602, 0.796] c0=1.858
+[hard] T3 calib q=[0.671, 1.121, 0.578, 0.791] c0=1.838
+[hard] T4 calib q=[0.64, 0.929, 0.597, 0.836] c0=1.873
+[hard] T5 calib q=[0.653, 0.839, 0.592, 0.784] c0=1.801
+[hard] T8 calib q=[0.641, 1.121, 0.58, 0.755] c0=1.810
+[hard] eval nom200 done
+[hard] eval s1 done
+[hard] eval s9 done
+[hard] eval s4 done
+[hard] eval s10 done
+[hard] eval s11 done
+[hard] eval h1 done
+[hard] eval h2 done
+
+=== 窗口敏感度：kf_bias → drift-aware oracle 的 RMSE 降幅 ===
+场景      trans[60,100)  drift[60,200)   win[100,120)
+s1              10.2%          11.9%          12.0%
+s9              18.9%          17.1%          17.1%
+s4               2.7%           2.0%           0.7%
+s10              2.7%           1.9%           2.7%
+s11              1.4%           1.4%           0.9%
+h1              11.0%          12.0%          13.4%
+h2              13.1%          10.6%           9.6%
+
+=== T0 vs tiers：各窗口 mean_rel（负=tier 更好）与 TOST±5% 等效率 ===
+  T1 trans  mean_rel= +1.28% max|rel|= 2.87% eq@5%=0.86 eq@3%=0.29
+  T1 drift  mean_rel= +1.26% max|rel|= 2.90% eq@5%=0.86 eq@3%=0.57
+  T1 win    mean_rel= +0.16% max|rel|= 1.57% eq@5%=1.00 eq@3%=0.71
+  T2 trans  mean_rel= +0.37% max|rel|= 3.51% eq@5%=0.86 eq@3%=0.71
+  T2 drift  mean_rel= +0.27% max|rel|= 3.15% eq@5%=1.00 eq@3%=0.43
+  T2 win    mean_rel= -0.07% max|rel|= 1.27% eq@5%=1.00 eq@3%=0.86
+  T3 trans  mean_rel= +0.15% max|rel|= 4.23% eq@5%=0.71 eq@3%=0.57
+  T3 drift  mean_rel= +0.27% max|rel|= 2.62% eq@5%=1.00 eq@3%=0.57
+  T3 win    mean_rel= -0.02% max|rel|= 1.06% eq@5%=1.00 eq@3%=1.00
+  T4 trans  mean_rel= +0.85% max|rel|= 5.45% eq@5%=0.71 eq@3%=0.14
+  T4 drift  mean_rel= +0.62% max|rel|= 3.44% eq@5%=0.71 eq@3%=0.57
+  T4 win    mean_rel= -0.11% max|rel|= 1.47% eq@5%=1.00 eq@3%=1.00
+  T5 trans  mean_rel= -0.96% max|rel|= 4.28% eq@5%=0.86 eq@3%=0.86
+  T5 drift  mean_rel= -0.46% max|rel|= 3.49% eq@5%=1.00 eq@3%=0.86
+  T5 win    mean_rel= -0.03% max|rel|= 0.88% eq@5%=1.00 eq@3%=1.00
+  T8 trans  mean_rel= +0.08% max|rel|= 5.59% eq@5%=0.71 eq@3%=0.43
+  T8 drift  mean_rel= +0.33% max|rel|= 3.22% eq@5%=0.86 eq@3%=0.57
+  T8 win    mean_rel= +0.63% max|rel|= 2.90% eq@5%=1.00 eq@3%=0.57
+
+=== gate vs nogate：mean_rel（正=门控更差） ===
+  T1 trans  mean_rel=  -0.70%
+  T1 drift  mean_rel=  -2.09%
+  T1 win    mean_rel=  -3.81%
+  T2 trans  mean_rel=  -0.01%
+  T2 drift  mean_rel=  -1.38%
+  T2 win    mean_rel=  -1.69%
+  T3 trans  mean_rel=  -0.22%
+  T3 drift  mean_rel=  -1.49%
+  T3 win    mean_rel=  -1.70%
+  T4 trans  mean_rel=  -0.07%
+  T4 drift  mean_rel=  -1.91%
+  T4 win    mean_rel=  -1.98%
+  T5 trans  mean_rel=  +0.18%
+  T5 drift  mean_rel=  -0.04%
+  T5 win    mean_rel=  -0.44%
+  T8 trans  mean_rel=  -0.15%
+  T8 drift  mean_rel=  -1.01%
+  T8 win    mean_rel=  -1.52%
+
+=== 名义门控统计（nom200） ===
+  t0_gateonly  mild=0.094 sev=0.017 fb=0.061 rmse_full=1.4979
+  T4_gate      mild=0.094 sev=0.017 fb=0.078 rmse_full=1.5146
+  T5_gate      mild=0.089 sev=0.039 fb=0.089 rmse_full=1.4974
+  T8_gate      mild=0.061 sev=0.006 fb=0.033 rmse_full=1.5001
+saved -> D:\trae-workspace\projects\tk-sci\results\hardening\hardening_results.json

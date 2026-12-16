@@ -1,0 +1,6 @@
+numpy==2.5.4
+scipy==1.18.1
+torch==2.14.1
+matplotlib==3.11.2
+# optional, only for re-extracting the raw EuRoC .bag file:
+# rosbags>=0.11.11
