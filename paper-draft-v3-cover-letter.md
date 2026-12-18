@@ -1,7 +1,7 @@
 # Cover Letter
 
 **To:** The Editor-in-Chief, *Transactions of the Institute of Measurement and Control* (TIMC, SAGE)
-**Date:** [insert submission date]
+**Date:** 18 December 2026
 **Manuscript title:** Noise-Scale Regression Priors in Kalman Filtering: A Block-Gate Audit and the Q/R Boundary
 **Authors:** Peng Wei (corresponding), Hao Jiang, Jiaqi Li, Yunjie Gao, Shiqi Huang, He Wang
 **Affiliation:** Harbin Institute of Information Technology (HIIT), No. 9 Xueyuan Road, Limin Development Zone, Harbin 150025, China
