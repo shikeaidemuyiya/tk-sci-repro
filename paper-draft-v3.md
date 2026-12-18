@@ -155,7 +155,7 @@ Figure 3 summarizes the steady-window results and the gate-vs-nogate benefit.
 
 ![Audit results](paper-v3-figures/fig3_audit.png)
 
-**Synthetic main result (T0 vs. tiers, window-wise aggregation over seven drift scenarios).**
+**Table 1.** **Synthetic main result (T0 vs. tiers, window-wise aggregation over seven drift scenarios).**
 
 | Tier | Window | mean_rel | max\|rel\| | eq@5% | eq@3% |
 |---|---|---|---|---|---|
@@ -178,7 +178,7 @@ In the steady window (`win`), all six tiers are 100% equivalent at ±5%, with ma
 
 ### 6.3 RQ3: Q/R unidentifiability creates a two-sided failure boundary
 
-**Synthetic evidence (win RMSE).**
+**Table 2.** **Synthetic evidence (win RMSE).**
 
 | Scenario | kf_bias | T0 gate_only | Gate vs. no action | drift-aware oracle | Oracle headroom (win / trans) | Regime |
 |---|---|---|---|---|---|---|
@@ -191,7 +191,7 @@ In the steady window (`win`), all six tiers are 100% equivalent at ±5%, with ma
 
 The key asymmetry is that under Q drift the *correct* Q (oracle) has only ~1% headroom while the *wrong* R correction costs 8.8%. **Active degradation** (S11, pure Q drift): the gate's update direction is opposite to the optimal gain direction, so RMSE strictly worsens relative to no action; **passive degradation** (S10, Q+R): part of the drift is R-like so the gate's local action helps that component, but the Q component is misattributed to R and the net effect worsens. Learned tiers do not change the failure (S11 win RMSE: T1 1.857, T2 1.844, T3 1.845, T4 1.825, T5 1.859, T8 1.819 vs. T0 1.843), and gate-vs-nogate on S11 is positive (+0.9% to +2.3%) for every tier: the mechanism is the gate's observation/action structure, not prior quality.
 
-**EuRoC semi-real dose–response (win RMSE, new seeds).** R-drift family (true R variance ×S, Q fixed) and Q-drift family (true Q variance ×S, R fixed):
+**Table 3.** **EuRoC semi-real dose–response (win RMSE, new seeds).** R-drift family (true R variance ×S, Q fixed) and Q-drift family (true Q variance ×S, R fixed):
 
 | Family | S | kf_bias | T0 | T4 | Oracle | T0−kf [CI90] | p_holm(4)† | p_cluster (df=2) | Oracle headroom |
 |---|---|---|---|---|---|---|---|---|---|
@@ -216,7 +216,7 @@ The R family improves monotonically with dose, approaching the oracle (headroom 
 
 ### 6.4 RQ2/RQ3 on EuRoC semi-real ESKF
 
-Main win-window RMSE table (mean of 18 trials, in metres; gate variants and ungated counterparts):
+**Table 4.** Main win-window RMSE table (mean of 18 trials, in metres; gate variants and ungated counterparts):
 
 | Scenario | kf_bias | T0 | T1 | T1n | T3 | T3n | T4 | T4n | T8 | T8n | Oracle |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -331,7 +331,7 @@ Peng Wei: 0009-0007-7094-6466.
 
 ### Data availability
 
-Code, derived data, and figure-generation scripts are openly available in a public repository at https://github.com/shikeaidemuyiya/tk-sci-repro (tag v1.1). The reproducibility bundle (`submission-repro-v1.zip`, containing scripts, `src/`, derived JSON results, figure files and manuscript sources) accompanies this submission. The EuRoC MH_01_easy dataset is publicly available [23]; our preprocessing and the semi-real boundary are documented in Supplementary Material S3.
+Code, derived data, and figure-generation scripts are openly available in a public repository at https://github.com/shikeaidemuyiya/tk-sci-repro. The reproducibility bundle (`submission-repro-v1.zip`, containing scripts, `src/`, derived JSON results, figure files and manuscript sources) accompanies this submission. The EuRoC MH_01_easy dataset is publicly available [23]; our preprocessing and the semi-real boundary are documented in Supplementary Material S3.
 
 ---
 
@@ -381,6 +381,6 @@ Code, derived data, and figure-generation scripts are openly available in a publ
 - **TIMC compliance pass (per `timc-venue-benchmark-v1.md`):** body text (Introduction→Conclusion, excluding tables/headings) is 5,966 words on the strict token count (5,760 alphanumeric words), under the 6,000 limit; all five tables are three-line tables; figures and full captions flow continuously at the end (2 pages, no forced per-figure page breaks); the independent "Figure captions" block is removed (captions appear below each figure only); title page carries no submission-management lines; 4 figures + 5 tables = 9 illustrations (limit 10); references are **Sage Vancouver** numbered (25 entries, numbered in order of first citation; in-text citations rendered as superscript numerals in the Word version); abstract 245 words (≤250); 9 keywords (≥5); "Statements and Declarations" now contains Ethical considerations / Consent to participate / Consent for publication (each "Not applicable"), plus Declaration of conflicting interests, Funding, AI-use disclosure, Author contributions, ORCID iDs and Data availability.
 - **Tables moved to Supplementary Material S2:** the synthetic ANEES table (§6.1; key values now stated inline) and the complete synthetic win-RMSE table (§6.5; appendix Tables A1–A12). Main text keeps 5 tables: nomenclature, cross-tier equivalence summary, synthetic failure boundary, EuRoC dose–response (merged R+Q families), EuRoC main win-RMSE table.
 - **Authors / corresponding / affiliations:** Peng Wei (corresponding; weipeng@hrbiit.edu.cn; ORCID 0009-0007-7094-6466), Hao Jiang, Jiaqi Li, Yunjie Gao, Shiqi Huang, He Wang; all at Harbin Institute of Information Technology (HIIT), No. 9 Xueyuan Road, Limin Development Zone, Harbin 150025, China. **Suggested reviewers: none** (enter "None" in the submission system if required).
-- **Repository / status:** public repository created and pushed: **https://github.com/shikeaidemuyiya/tk-sci-repro** (branch `main`, tag `v1.1`); Data availability now cites this URL; reproducibility bundle re-synced with the final files.
+- **Repository / status:** public repository created and pushed: **https://github.com/shikeaidemuyiya/tk-sci-repro** (branch `main`, tags `v1.0`–`v1.2`); Data availability cites the URL; table captions numbered Table 1–4; reproducibility bundle re-synced with the final files.
 - **Still to do by the authors before upload:** (i) in the submission system enter "Suggested reviewers: None"; (ii) upload S1–S3 as supplemental files; (iii) no co-author ORCID iDs; (iv) no further layout work — TIMC/SAGE-formatted Word manuscript `paper-draft-v3-TIMC.docx` is regenerated from this file.
 - **No further experiments are required**; remaining work is editorial.
