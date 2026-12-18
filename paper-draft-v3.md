@@ -97,7 +97,7 @@ $\text{ANEES}_k=e_k^\top P_k^{-1}e_k/N_x$. Our fixed definition: first average o
 
 ## 4. Theory: What Innovation-Only, R-Only Gates Can and Cannot Identify
 
-The fact that innovation statistics alone cannot separately identify process and measurement noise is a classical limitation [5,7]. Our contribution is its explicit specialization to the block-mean-NIS split-conformal gate with a scalar $R$ multiplier: we derive the observational equivalence (Proposition 2), prove the wrong-direction/active-degradation consequence (Proposition 3), and quantify the boundary with dose–response experiments. The propositions are restricted to linear-Gaussian models, steady state where noted, block-mean NIS observations, and scalar multipliers on $R$; proofs and numerical validation are in Supplementary Material S1 (see also Figure 4).
+The fact that innovation statistics alone cannot separately identify process and measurement noise is a classical limitation [5,7]. Our contribution is its explicit specialization to the block-mean-NIS split-conformal gate with a scalar $R$ multiplier: we derive the observational equivalence (Proposition 2), prove the wrong-direction/active-degradation consequence (Proposition 3), and quantify the boundary with dose–response experiments. The propositions are restricted to linear-Gaussian models, steady state where noted, block-mean NIS observations, and scalar multipliers on $R$; proofs and numerical validation are in Supplementary Material S1 (see also Figure 2).
 
 **Proposition 1 (filter-parameter common-scale invariance).** Under a common scaling of the *filter's assumed* parameters $(Q,R,P_0)\to(\alpha Q,\alpha R,\alpha P_0)$, $\alpha>0$, with fixed measurements, for all $k$: $P_{\text{pred},k}\to\alpha P_{\text{pred},k}$, $S_k\to\alpha S_k$, $K_k$ and $\nu_k$ are invariant, and $d_k\to d_k/\alpha$. *Proof:* induction on the Kalman recursion; $\alpha$ cancels in $K=P_{\text{pred}}H^\top S^{-1}$ and in the Joseph update. ∎
 
@@ -113,7 +113,7 @@ Numerical values with $q_f=r_f=1$, $K=0.618$: Q ×3 (E[T]=1.894) equals R ×2.61
 
 **Corollary (failure boundary).** An innovation-only, R-only scalar gate has an applicability region (R-type mismatch), a failure region with *active degradation* (Q-type mismatch), and a blind spot for common scaling. The failure is structural and cannot be repaired by a better prior inside the same gate: the action itself has the wrong sign for the observed statistics under Q drift.
 
-![Q/R unidentifiability and failure direction](paper-v3-figures/fig4_theory.png)
+![Q/R unidentifiability and failure direction](paper-v3-figures/fig2_theory.png)
 
 ---
 
@@ -151,9 +151,9 @@ Described in Section 3.2. Training set: 48 trajectories (12 nominal + 36 random 
 
 ### 6.2 RQ2: Noise-scale regression priors add no steady-state information over the zero-parameter gate
 
-Figure 2 summarizes the steady-window results and the gate-vs-nogate benefit.
+Figure 3 summarizes the steady-window results and the gate-vs-nogate benefit.
 
-![Audit results](paper-v3-figures/fig2_audit.png)
+![Audit results](paper-v3-figures/fig3_audit.png)
 
 **Synthetic main result (T0 vs. tiers, window-wise aggregation over seven drift scenarios).**
 
@@ -210,9 +210,9 @@ The R family improves monotonically with dose, approaching the oracle (headroom 
 
 **Cluster-robust view of the dose curves (3 ground-truth windows).** Directions are consistent: R 5× per-window −9.03/−13.17/−6.23% (3/3 negative; cluster CI90 [−15.36,−3.59]%, p=0.042, Holm 0.127) and R 8× −14.70/−14.01/−7.73% (3/3; p=0.032, Holm 0.127); Q 5× +1.44/+4.06/+1.72% (3/3 positive; p=0.101, Holm 0.405) and Q 10× +1.12/+6.85/+12.05% (3/3 positive; cluster CI90 [−2.54,+15.88]%, p=0.169, Holm 0.506). With three clusters the exact sign-flip floor is p=0.25 and the 3³=27-resample bootstrap is descriptive only. The trial-level 10× result (+6.67%, Holm 0.0034) therefore overstates the evidence: cluster-robustly, the EuRoC Q-dose curve is a **consistent-direction replication that does not reach 0.05**, and the quantitative failure evidence rests on synthetic S11 (+8.8% with 20 independent trajectories) and Proposition 3 rather than on EuRoC significance. The same qualification applies to the R family and main-table endpoints.
 
-**Interpretation.** Both the synthetic S11 (+8.8%) and the EuRoC Q family (+0.72% → +6.67%) match theory: the gate observes elevated NIS, cannot tell Q from R, inflates R, and lowers the gain when the optimal gain should rise. The R family and synthetic S1/S9 are the applicability region where the same rule is directionally correct. Figure 3 follows this conservative inference (df=2 cluster t interval and 3-cluster sign-flip p; no bootstrap-based significance; no per-window cluster numbers in the Abstract).
+**Interpretation.** Both the synthetic S11 (+8.8%) and the EuRoC Q family (+0.72% → +6.67%) match theory: the gate observes elevated NIS, cannot tell Q from R, inflates R, and lowers the gain when the optimal gain should rise. The R family and synthetic S1/S9 are the applicability region where the same rule is directionally correct. Figure 4 follows this conservative inference (df=2 cluster t interval and 3-cluster sign-flip p; no bootstrap-based significance; no per-window cluster numbers in the Abstract).
 
-![EuRoC semi-real dose-response](paper-v3-figures/fig3_euroc_dose.png)
+![EuRoC semi-real dose-response](paper-v3-figures/fig4_euroc_dose.png)
 
 ### 6.4 RQ2/RQ3 on EuRoC semi-real ESKF
 
@@ -338,11 +338,9 @@ Code, derived data, and figure-generation scripts are available from the corresp
 ## Figure captions
 
 - **Figure 1.** Audit protocol (E0). Block diagram of the pipeline: innovation sequence → block-averaged NIS → split-conformal calibration (centre $c_0$, thresholds $q$ from held-out half) → persistence/recovery gate → scalar $R$-scale multiplier on a Kalman filter → three-window evaluation with TOST equivalence bounds and a drift-aware oracle. Conceptual diagram; no numerical data.
-- **Figure 2.** Main audit results. (a) Win-window RMSE relative differences (mean_rel, %) versus the zero-parameter gate T0 for the six noise-scale-prior tiers over the seven drift scenarios, with ±5% equivalence bounds (data: Supplementary Material S2, Tables A1 and A3–A8). (b) Steady-window gate benefit (`tier_gate` vs `tier_nogate`) by tier (data: Table A9).
-- **Figure 3.** Dose–response on the EuRoC semi-real ESKF. x-axis: drift dose $S$; y-axis: relative RMSE change of T0 vs. kf_bias (%) for the R-drift family (solid) and Q-drift family (dashed), with T4_gate vs. T0 overlaid and oracle-headroom markers on a secondary axis. **Caption must state:** trial-level intervals are optimistic because the 18 trials are 3 ground-truth windows × 6 shared-truth noise seeds; the 3-cluster bootstrap has only 27 distinct resamples and is not shown as a confidence interval and is not used for significance; inference references the df=2 cluster $t$ interval and exact sign-flip $p$ (floor 0.25); no cluster-level significance (≤0.05) is claimed for the Q 5–10× doses. Data: §6.3 table and Supplementary Material S3.
-- **Figure 4.** Q/R unidentifiability and failure direction (conceptual). (a) Scalar steady-state observational equivalence: pure Q drift $(s q_f, r_f)$ and pure R drift $(q_f,\,r_f+(s-1)q_f/(2K))$ produce the same expected block NIS. (b) Optimal steady-state gain $K^*(q_t,r_t)$ increases with $q_t$ and decreases with $r_t$, whereas an $R$-inflating gate ($c>1$) always decreases the gain, which is the wrong direction under Q drift. Data: numerical validation in Supplementary Material S1.
-
----
+- **Figure 2.** Q/R unidentifiability and failure direction (conceptual). (a) Scalar steady-state observational equivalence: pure Q drift $(s q_f, r_f)$ and pure R drift $(q_f,\,r_f+(s-1)q_f/(2K))$ produce the same expected block NIS. (b) Optimal steady-state gain $K^*(q_t,r_t)$ increases with $q_t$ and decreases with $r_t$, whereas an $R$-inflating gate ($c>1$) always decreases the gain, which is the wrong direction under Q drift. Data: numerical validation in Supplementary Material S1.
+- **Figure 3.** Main audit results. (a) Win-window RMSE relative differences (mean_rel, %) versus the zero-parameter gate T0 for the six noise-scale-prior tiers over the seven drift scenarios, with ±5% equivalence bounds (data: Supplementary Material S2, Tables A1 and A3–A8). (b) Steady-window gate benefit (`tier_gate` vs `tier_nogate`) by tier (data: Table A9).
+- **Figure 4.** Dose–response on the EuRoC semi-real ESKF. x-axis: drift dose $S$; y-axis: relative RMSE change of T0 vs. kf_bias (%) for the R-drift family (solid) and Q-drift family (dashed), with T4_gate vs. T0 overlaid and oracle-headroom markers on a secondary axis. **Caption must state:** trial-level intervals are optimistic because the 18 trials are 3 ground-truth windows × 6 shared-truth noise seeds; the 3-cluster bootstrap has only 27 distinct resamples and is not shown as a confidence interval and is not used for significance; inference references the df=2 cluster $t$ interval and exact sign-flip $p$ (floor 0.25); no cluster-level significance (≤0.05) is claimed for the Q 5–10× doses. Data: §6.3 table and Supplementary Material S3.
 
 ---
 
