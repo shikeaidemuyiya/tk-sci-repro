@@ -1,10 +1,10 @@
 """Generate the four manuscript figures (PNG + PDF) from the saved JSON results.
 
 Outputs (paper-v3-figures/):
-  fig1_protocol.png/pdf      conceptual audit-protocol diagram
-  fig2_audit.png/pdf         (a) win-window mean_rel vs T0, tiers x scenarios; (b) gate vs nogate benefit
-  fig3_euroc_dose.png/pdf    EuRoC dose-response with df=2 cluster CI90 + oracle headroom
-  fig4_theory.png/pdf        Q/R observational equivalence and wrong-direction gain argument
+  fig1_protocol.png/pdf      conceptual audit-protocol diagram (cited in Section 3)
+  fig2_theory.png/pdf        Q/R observational equivalence and wrong-direction gain argument (Section 4)
+  fig3_audit.png/pdf         (a) win-window mean_rel vs T0, tiers x scenarios; (b) gate vs nogate benefit (Section 6.2)
+  fig4_euroc_dose.png/pdf    EuRoC dose-response with df=2 cluster CI90 + oracle headroom (Section 6.3)
 
 Usage: python pilot/make_figures.py
 """
@@ -115,7 +115,7 @@ def fig2():
     ax2.set_title("(b) Gate benefit (negative = gate better)")
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    save(fig, "fig2_audit")
+    save(fig, "fig3_audit")
     plt.close(fig)
 
 
@@ -152,7 +152,7 @@ def fig3():
         ax2.tick_params(axis="y", colors="#606060")
         ax2.legend(loc="lower right" if "R drift" in title else "upper left", frameon=False)
     fig.tight_layout()
-    save(fig, "fig3_euroc_dose")
+    save(fig, "fig4_euroc_dose")
     plt.close(fig)
 
 
@@ -203,7 +203,7 @@ def fig4():
     ax.grid(alpha=0.25)
     ax.legend(frameon=False, fontsize=7.5, loc="center right")
     fig.tight_layout()
-    save(fig, "fig4_theory")
+    save(fig, "fig2_theory")
     plt.close(fig)
 
 
