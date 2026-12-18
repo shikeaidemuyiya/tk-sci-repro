@@ -51,3 +51,5 @@ The EuRoC `MH_01_easy.bag` raw dataset is public (Burri et al., 2016) and is not
 ## Contact
 
 Peng Wei, Harbin Institute of Information Technology (HIIT), Harbin 150025, China. Email: weipeng@hrbiit.edu.cn; ORCID: 0009-0007-7094-6466.
+
+English supplementary reports (S1-S3b): `supplementary_en/`
