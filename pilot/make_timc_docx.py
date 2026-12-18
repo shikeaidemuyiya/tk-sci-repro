@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(r"D:\trae-workspace\projects\tk-sci")
 SRC = ROOT / "paper-draft-v3.md"
-OUT = ROOT / "paper-draft-v3-TIMC.docx"
+OUT = Path(os.environ.get("TIMC_OUT", str(ROOT / "paper-draft-v3-TIMC.docx")))
 FIGDIR = ROOT / "paper-v3-figures"
 TMP = Path(tempfile.gettempdir()) / "timc_build"
 TMP.mkdir(exist_ok=True)

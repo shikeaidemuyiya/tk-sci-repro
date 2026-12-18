@@ -21,7 +21,7 @@ We submit the above manuscript for consideration as an original research article
 
 **Note on the semi-real EuRoC study.** The shared process-noise calibration `q_scale=1024` is a common preprocessing step applied identically to every method; it absorbs unmodelled ESKF dynamics and alignment residuals on real inertial data and does not favour any method. Q-drift injections are controlled perturbations defined relative to this calibrated nominal Q, so the EuRoC experiment is presented as a semi-real directional replication of the synthetic/theoretical failure mechanism rather than as a claim about nominal flight noise.
 
-**Data and code.** A reproducibility bundle containing all scripts, derived results, and figure code accompanies the submission. The data/code repository (public URL/DOI) will be inserted in the Data availability statement upon acceptance; the bundle is available to reviewers and editors on request.
+**Data and code.** All scripts, derived results, figure-generation code and supplementary reports are openly available at https://github.com/shikeaidemuyiya/tk-sci-repro and accompany the submission as a reproducibility bundle (`submission-repro-v1.zip`).
 
 Thank you for considering our manuscript.
 

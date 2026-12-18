@@ -2,6 +2,8 @@
 
 This bundle accompanies the manuscript `paper-draft-v3.md` (target: *Transactions of the Institute of Measurement and Control*, SAGE). It contains all simulation/analysis scripts, the derived JSON results, the generated figures, and the supplementary reports. All numerical results in the manuscript are reproduced from these files.
 
+Public repository: https://github.com/shikeaidemuyiya/tk-sci-repro
+
 ## Contents
 
 - `pilot/` — experiment and analysis scripts:
