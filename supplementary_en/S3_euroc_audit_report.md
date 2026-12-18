@@ -268,3 +268,56 @@ python pilot/euroc_summary.py
 | Code | `src/eskf.py`, `src/euroc_data.py`, `pilot/run_euroc_audit.py`, `pilot/run_euroc_qcurve.py` |
 
 All paths are mirrored in the public repository https://github.com/shikeaidemuyiya/tk-sci-repro.
+
+---
+
+## 11. Multi-sequence extension (v2, 2026-12-18): four sequences, ten independent ground-truth-window clusters
+
+To remove the single-sequence limitation of Sections 1–10, MH_02_easy, MH_03_medium and V1_01_easy were added to MH_01_easy, using the same semi-real ESKF protocol with two calibration windows and all remaining full 30-s windows as test clusters (six noise seeds per window; the test window, not the trial, is the analysis unit).
+
+### 11.1 Data, windows and per-sequence calibration
+
+| Sequence | Duration | Reference positions | Windows (cal / test) | Test clusters | q_scale | s_init | c0 | Nominal T0 fallback | Nominal ANEES_win |
+|---|---|---|---|---|---|---|---|---|---|
+| MH_01 | 184.1 s | Leica 19.6 Hz | 6 (W0–W2 / W3–W5) | 3 | 1024 | 2.00 | 3.104 | 0.033 | 1.38 |
+| MH_02 | 152.0 s | Leica 19.6 Hz | 5 (W0–W1 / W2–W4) | 3 | 4096 | 2.00 | 3.027 | 0.008 | 1.04 |
+| MH_03 | 135.0 s | Leica 19.6 Hz (gap-filled) | 4 (W0–W1 / W2–W3) | 2 | 4096 | 2.25 | 2.846 | 0.014 | 0.97 |
+| V1_01 | 143.0 s | Vicon 100 Hz | 4 (W0–W1 / W2–W3) | 2 | 1024 | 2.00 | 3.015 | 0.052 | 0.93 |
+
+- **MH_03 reference gaps.** Its Leica `/leica/position` stream has 46 gaps >0.2 s (23.8 s missing of 133 s). Positions were PCHIP-interpolated onto a uniform 51-ms grid before alignment (alignment residual 0.24–0.42 m/s per 0.5-s velocity increment); this is a disclosed preprocessing step.
+- **Calibration.** `q_scale` was swept over {1, 4, 16, 64, 256, 1024, 4096} to match the monitor-only median block NIS to m = 3 (selected medians 3.02 for MH_02 at 4096 and 3.18 for MH_03 at the sweep boundary). `s_init`, split-half c0 and three threshold passes were re-estimated per sequence with the identical gate parameters.
+- **Scenario scope.** New sequences evaluate `kf_bias`, T0 `gate_only`, and the drift-aware oracle for nom, qr, and the R/Q dose families (R 2/3/5/8×, Q 2/3/5/10×). The learned MLP tiers T1–T8 (and the G2 null test) remain MH_01-only and are disclosed as such.
+- **Fetching.** The three additional bags were extracted selectively from the `GlowBond/EuRoC_MAV_Dataset` mirror zips over HTTP Range requests (`pilot/euroc_fetch_multiseq.py`); V1_01 ground truth uses `/vicon/firefly_sbx/firefly_sbx` (geometry_msgs/TransformStamped).
+
+### 11.2 Pooled cluster-robust dose–response
+
+Effect = cluster-level relative RMSE change of T0 vs. `kf_bias` in the win window (positive = gate worse); N = 10 clusters; two-sided exact sign-flip p (floor 2/2¹⁰ ≈ 0.002); Holm within each four-point family.
+
+| Scenario | Cluster mean_rel | CI90 (df=9) | p_signflip | Holm | Same sign | Oracle headroom | Per-sequence means (MH01/MH02/MH03/V101) |
+|---|---|---|---|---|---|---|---|
+| R 2× | −3.16% | [−4.99, −1.33] | 0.0117 | 0.0117 | 9/10 | 4.74% | −0.2/−5.6/−4.8/−2.3 |
+| R 3× | −6.14% | [−8.75, −3.53] | 0.0059 | 0.0117 | 9/10 | 8.95% | −4.4/−9.3/−7.2/−3.0 |
+| R 5× | −12.76% | [−15.23, −10.30] | 0.0020 | 0.0078 | 10/10 | 14.79% | −9.5/−13.8/−14.9/−14.0 |
+| R 8× | −14.26% | [−16.40, −12.11] | 0.0020 | 0.0078 | 10/10 | 18.18% | −12.2/−13.9/−16.6/−15.7 |
+| Q 2× | −0.68% | [−2.43, +1.06] | 0.4844 | 0.8281 | 6/10 | 0.05% | +0.7/−2.8/+0.1/−0.5 |
+| Q 3× | −0.63% | [−1.96, +0.71] | 0.4141 | 0.8281 | 7/10 | −0.84% | −0.1/−0.9/−0.3/−1.4 |
+| Q 5× | +3.08% | [+1.70, +4.46] | 0.0059 | 0.0176 | 9/10 | 0.37% | +2.4/+2.7/+6.1/+1.7 |
+| Q 10× | +5.28% | [+3.16, +7.39] | 0.0020 | 0.0078 | 10/10 | 0.98% | +6.7/+5.9/+4.6/+2.8 |
+
+Other pooled endpoints: nom −2.77% [−4.13, −1.41] (p_signflip 0.0078, 8/10), qr −4.52% [−7.50, −1.54] (p 0.0195, 9/10).
+
+**Interpretation.** The R family improves monotonically on all four sequences and approaches the oracle (headroom 4.74% → 18.18%); the Q family is null at 2–3× and degrades at 5× and 10×, with oracle headroom ≤1.0% at every dose. All four per-sequence cluster means have the same sign at Q 5–10× and R 2–8×. On MH_01, T4_gate and T0 differ by ≤±0.75% on the same dose experiments, so learned priors alter neither regime. This confirms Proposition 3 and synthetic S11 (+8.8%) with cluster-robust evidence on real IMU data; the earlier MH_01-only cluster reanalysis (3 clusters, Q 10× p = 0.169) was underpowered by construction.
+
+### 11.3 Updated limitations and reproduction
+
+The single-sequence limitation (Section 8 item 1) is superseded by the four-sequence study; remaining limitations are: semi-real position measurements and drifts; MH_03 reference gaps filled by PCHIP; per-sequence `q_scale` values up to the sweep boundary (4096) and Q injections relative to the calibrated nominal Q; learned tiers and G2 evaluated on MH_01 only; MH_01 ANEES still above [0.8, 1.2] while MH_02/MH_03/V1_01 are in band (1.04/0.97/0.93). Full cluster values are tabulated in Supplementary Material S3b.
+
+```powershell
+python pilot/euroc_fetch_multiseq.py      # selective download of MH_02 / MH_03 / V1_01 bags
+python pilot/euroc_extract.py --bag ... --name MH02   # likewise MH03, V101
+python pilot/euroc_prep_multiseq.py --seq MH02        # gap-filling, alignment, per-sequence windows
+python pilot/euroc_multiseq.py --seq MH02             # calibration + evaluation (resumable)
+python pilot/euroc_multiseq_cluster.py                # pooled cluster analysis -> euroc_multiseq.json / report
+```
+
+All new results are in `results/euroc/euroc_multiseq.json`, `results/euroc/multiseq/{SEQ}/`, and the plots read them via `pilot/make_figures.py`.

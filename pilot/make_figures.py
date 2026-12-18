@@ -121,25 +121,29 @@ def fig2():
 
 # ------------------------------------------------------------------ Figure 3
 def fig3():
-    q = json.load(open(ROOT / "results/euroc/euroc_qcurve.json", encoding="utf-8"))
-    cl = json.load(open(ROOT / "results/euroc/euroc_cluster_robust.json", encoding="utf-8"))["qcurve"]
+    um = json.load(open(ROOT / "results/euroc/euroc_multiseq.json", encoding="utf-8"))
+    pooled = um["pooled"]
+    seqs = um["seqs"]
     fams = [("R drift (applicability region)", ["r2x", "r3x", "r5x", "r8x"], [2, 3, 5, 8], "#1f4e9c"),
             ("Q drift (failure region)", ["q2x", "q3x", "q5x", "q10x"], [2, 3, 5, 10], "#b22222")]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.0))
     for ax, (title, keys, doses, col) in zip(axes, fams):
-        mean = np.array([q[k]["t0_vs_kf"]["mean_rel"] * 100 for k in keys])
-        ci = np.array([cl[k]["t0_vs_kf"]["cluster_ci90_t_df2"] for k in keys]) * 100
+        mean = np.array([pooled[k]["mean_rel"] * 100 for k in keys])
+        ci = np.array([pooled[k]["ci90_t"] for k in keys]) * 100
         yerr = np.vstack([mean - ci[:, 0], ci[:, 1] - mean])
-        t4 = np.array([q[k]["t4_vs_t0"]["mean_rel"] * 100 for k in keys])
-        hr = np.array([q[k]["oracle_headroom"] * 100 for k in keys])
-        pcl = np.array([cl[k]["t0_vs_kf"]["p_cluster_t_df2"] for k in keys])
+        hr = np.array([pooled[k]["oracle_hr_mean"] * 100 for k in keys])
+        p = np.array([pooled[k]["p_signflip_exact"] for k in keys])
+        # per-sequence cluster means (thin lines)
+        for j, s in enumerate(seqs):
+            y = [pooled[k]["per_seq_mean_rel"].get(s, np.nan) * 100 for k in keys]
+            ax.plot(doses, y, color=col, lw=0.7, alpha=0.35, marker=".",
+                    label="per-sequence cluster mean" if j == 0 else None)
         ax.axhline(0, color="k", lw=0.7)
-        ax.errorbar(doses, mean, yerr=yerr, color=col, marker="o", capsize=4, lw=1.6,
-                    label="T0 − kf_bias (mean; df=2 cluster CI90)")
-        ax.plot(doses, t4, color=col, marker="s", ls="--", lw=1.1, ms=4, alpha=0.8,
-                label="T4_gate − T0 (mean rel.)")
-        for xv, yv, pv in zip(doses, mean, pcl):
-            ax.annotate(f"p={pv:.2f}", (xv, yv), textcoords="offset points", xytext=(0, 8),
+        ax.errorbar(doses, mean, yerr=yerr, color=col, marker="o", capsize=4, lw=1.8,
+                    label="pooled clusters (mean; df=9 CI90)")
+        for xv, yv, pv in zip(doses, mean, p):
+            yo = -15 if (title.startswith("Q") and xv == 2) else 8
+            ax.annotate(f"p={pv:.3f}", (xv, yv), textcoords="offset points", xytext=(0, yo),
                         ha="center", fontsize=7, color=col)
         ax.set_xlabel("drift dose S (× nominal variance)")
         ax.set_ylabel("relative RMSE change (%)")

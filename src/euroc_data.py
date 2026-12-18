@@ -207,9 +207,9 @@ def fit_window_alignment(t_imu, gyro, acc, t_gt, pos_gt, w0, w1, fit_gravity=Fal
             "acc_rms": float(np.sqrt(np.mean(np.sum(acc_gt ** 2, axis=1))))}
 
 
-def load_raw():
-    imu = np.load(DATA_DIR / "MH01_imu.npz")
-    gt = np.load(DATA_DIR / "MH01_gt.npz")
+def load_raw(seq="MH01"):
+    imu = np.load(DATA_DIR / f"{seq}_imu.npz")
+    gt = np.load(DATA_DIR / f"{seq}_gt.npz")
     return (imu["t"].astype(float), np.asarray(imu["gyro"], float),
             np.asarray(imu["acc"], float), gt["t"].astype(float),
             np.asarray(gt["pos"], float))

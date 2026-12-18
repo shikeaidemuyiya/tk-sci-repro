@@ -14,6 +14,7 @@ OUT_DIR = Path(r"D:\trae-workspace\data\euroc\processed")
 
 IMU_TOPICS = ("/imu0",)
 GT_TOPICS = ("/leica/position", "/vicon0/pose", "/vicon0/sampled_pose",
+             "/vicon/firefly_sbx/firefly_sbx",
              "/groundtruth/pose", "/state_groundtruth_estimate0")
 
 
@@ -34,6 +35,9 @@ def _gt_xyz(msg, msgtype):
     if "Odometry" in msgtype:
         p = msg.pose.pose.position
         return p.x, p.y, p.z
+    if "TransformStamped" in msgtype:
+        p = msg.transform.translation
+        return p.x, p.y, p.z
     raise ValueError(f"unsupported gt msgtype {msgtype}")
 
 
@@ -46,10 +50,10 @@ def inspect(bag):
             print(f"  {c.topic:30s} {c.msgtype:40s} n={c.msgcount}")
 
 
-def extract(bag, out_dir=OUT_DIR):
+def extract(bag, out_dir=OUT_DIR, name="MH01"):
     out_dir.mkdir(parents=True, exist_ok=True)
-    imu_path = out_dir / "MH01_imu.npz"
-    gt_path = out_dir / "MH01_gt.npz"
+    imu_path = out_dir / f"{name}_imu.npz"
+    gt_path = out_dir / f"{name}_gt.npz"
     if imu_path.exists() and gt_path.exists():
         print("[extract] npz already exist -> skip")
         return imu_path, gt_path
@@ -110,9 +114,10 @@ def extract(bag, out_dir=OUT_DIR):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--bag", type=Path, default=DEFAULT_BAG)
+    ap.add_argument("--name", default="MH01", help="序列短名，如 MH02 / MH03 / V101（默认 MH01）")
     ap.add_argument("--inspect", action="store_true")
     args = ap.parse_args()
     if args.inspect:
         inspect(args.bag)
     else:
-        extract(args.bag)
+        extract(args.bag, name=args.name)
